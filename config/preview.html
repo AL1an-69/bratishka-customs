@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ heading }}</title>
+</head>
+<body>
+    <p>Локальная проверка Bratishka Customs. Цены и записи каталога демонстрационные.</p>
+    <nav aria-label="Маршруты проекта">
+        <a href="{% url 'catalog:home' %}">Главная</a>
+        <a href="{% url 'catalog:car_list' %}">Машины</a>
+        <a href="{% url 'catalog:service_list' %}">Услуги</a>
+        <a href="{% url 'catalog:article_list' %}">Новости</a>
+        <a href="{% url 'catalog:product_list' %}">Магазин</a>
+        <a href="{% url 'garage:booking_create' %}">Оставить заявку</a>
+        <a href="{% url 'garage:cart' %}">Корзина</a>
+        {% if email_session_verified %}
+            <a href="{% url 'garage:dashboard' %}">Кабинет</a>
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+            {% if user.is_superuser %}<a href="{% url 'staff:statistics' %}">Статистика</a>{% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}<button>Выйти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'accounts:register' %}">Регистрация</a>
+            <a href="{% url 'accounts:login' %}">Вход</a>
+        {% endif %}
+    </nav>
+    <main>
+        <h1>{{ heading }}</h1>
+        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        {% if page == 'catalog/home.html' %}
+            <p>Учебный сайт тюнинг-ателье по подготовке автомобилей ВАЗ для закрытых трасс.</p>
+            {% for work in works %}
+                <p>{{ work.title }} · {{ work.car_model }} · {{ work.description }}</p>
+            {% empty %}<p>Примеров работ пока нет.</p>{% endfor %}
+        {% endif %}
+        {% if page == 'catalog/home.html' or page == 'catalog/service_list.html' %}
+            <ul>{% for item in services %}
+                <li><a href="{% url 'catalog:service_detail' item.pk %}">{{ item.title }}</a> · от {{ item.price }} ₽</li>
+            {% empty %}<li>Услуг пока нет.</li>{% endfor %}</ul>
+        {% elif page == 'catalog/car_list.html' %}
+            <ul>{% for item in cars %}
+                <li><a href="{% url 'catalog:car_detail' item.pk %}">{{ item.title }}</a> · {{ item.price }} ₽</li>
+            {% empty %}<li>Машин пока нет.</li>{% endfor %}</ul>
+        {% elif page == 'catalog/article_list.html' %}
+            <ul>{% for item in articles %}
+                <li><a href="{% url 'catalog:article_detail' item.pk %}">{{ item.title }}</a></li>
+            {% empty %}<li>Новостей пока нет.</li>{% endfor %}</ul>
+        {% elif page == 'catalog/product_list.html' %}
+            <p><a href="{% url 'catalog:product_list' %}">Все</a> · <a href="?category=accessory">Аксессуары</a> · <a href="?category=merch">Мерч</a></p>
+            <ul>{% for item in products %}
+                <li><a href="{% url 'catalog:product_detail' item.pk %}">{{ item.title }}</a> · {{ item.price }} ₽</li>
+            {% empty %}<li>Товаров пока нет.</li>{% endfor %}</ul>
+        {% elif service %}
+            <h2>{{ service.title }}</h2>
+            <p>{{ service.description|linebreaksbr }}</p>
+            <p>Ориентир по цене: {{ service.price }} ₽</p>
+            <a href="{% url 'garage:booking_create' %}?service={{ service.pk }}">Оставить заявку</a>
+        {% elif article %}
+            <h2>{{ article.title }}</h2>
+            <p>{{ article.text|linebreaksbr }}</p>
+        {% elif car or product %}
+            <h2>{% firstof car.title product.title %}</h2>
+            {% if car %}<p>{{ car.description|linebreaksbr }}</p><p>{{ car.year }} г. · {{ car.mileage }} км</p>{% else %}<p>{{ product.description|linebreaksbr }}</p>{% endif %}
+            <p>{% firstof car.price product.price '0' %} ₽</p>
+            <form method="post" action="{% url 'garage:cart_add' %}">
+                {% csrf_token %}
+                <input type="hidden" name="kind" value="{% if car %}car{% else %}product{% endif %}">
+                <input type="hidden" name="object_id" value="{% firstof car.pk product.pk %}">
+                <button>Добавить в корзину</button>
+            </form>
+        {% endif %}
+        {% if car.image or product.image or service.image or article.image %}
+            {% firstof car.image.url product.image.url service.image.url article.image.url as public_photo %}
+            <p><a href="{{ public_photo }}">Открыть публичное фото</a></p>
+        {% endif %}
+
+        {% if page == 'garage/cart.html' or page == 'garage/checkout.html' %}
+            <ul>{% for item in cart_items %}
+                <li>
+                    {{ item.title }} · {{ item.quantity }} шт.
+                    {% if item.available %}· {{ item.unit_price }} ₽/шт. · {{ item.line_total }} ₽{% else %}· Позиция недоступна{% endif %}
+                    {% if page == 'garage/cart.html' %}
+                        {% if item.kind == 'product' and item.available %}
+                            <form method="post" action="{% url 'garage:cart_update' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="kind" value="{{ item.kind }}">
+                                <input type="hidden" name="object_id" value="{{ item.object_id }}">
+                                <label>Количество <input name="quantity" type="number" min="1" max="99" value="{{ item.quantity }}" required></label>
+                                <button>Обновить</button>
+                            </form>
+                        {% endif %}
+                        <form method="post" action="{% url 'garage:cart_remove' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="kind" value="{{ item.kind }}">
+                            <input type="hidden" name="object_id" value="{{ item.object_id }}">
+                            <button>Убрать</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% empty %}<li>Корзина пуста.</li>{% endfor %}</ul>
+            <p>Итого: {{ cart_total }} ₽</p>
+            {% if cart_has_unavailable %}<p>Уберите недоступные позиции для оформления.</p>{% endif %}
+            {% if page == 'garage/cart.html' and cart_items and not cart_has_unavailable %}<a href="{% url 'garage:checkout' %}">Оформить заказ</a>{% endif %}
+            {% if page == 'garage/checkout.html' %}<a href="{% url 'garage:cart' %}">Вернуться в корзину</a>{% endif %}
+        {% endif %}
+
+        {% if page == 'accounts/verify.html' %}<p>Введите код для {{ masked_email }}.</p>{% endif %}
+        {% if form %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                {% if page == 'accounts/login.html' and next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                <button>Подтвердить</button>
+            </form>
+        {% endif %}
+        {% if page == 'accounts/verify.html' %}
+            {% if not can_resend %}<p>Повторная отправка доступна с {{ resend_available_at|date:'H:i:s' }}.</p>{% endif %}
+            <form method="post" action="{% url 'accounts:resend_code' %}">
+                {% csrf_token %}<button{% if not can_resend %} disabled{% endif %}>Отправить код повторно</button>
+            </form>
+        {% endif %}
+
+        {% if page == 'garage/dashboard.html' %}
+            <p>{{ user.first_name }} {{ user.email }}</p>
+            <a href="{% url 'garage:booking_list' %}">Мои заявки ({{ booking_count }})</a>
+            <a href="{% url 'garage:order_list' %}">Мои заказы ({{ order_count }})</a>
+        {% elif page == 'garage/booking_list.html' %}
+            <ul>{% for item in bookings %}
+                <li><a href="{% url 'garage:booking_detail' item.pk %}">№ {{ item.pk }} · {{ item.service }}</a> · {{ item.get_status_display }}</li>
+            {% empty %}<li>Заявок пока нет.</li>{% endfor %}</ul>
+        {% elif page == 'garage/booking_detail.html' %}
+            <p>№ {{ booking.pk }} · {{ booking.service }} · {{ booking.car_model }} · {{ booking.get_status_display }} · {{ booking.created_at }}</p>
+            {% if booking.comment %}<p>{{ booking.comment }}</p>{% endif %}
+            <p>Цена: {% if booking.agreed_price is None %}Уточняется{% else %}{{ booking.agreed_price }} ₽{% endif %}</p>
+            <p>Срок: {{ booking.estimated_ready_date|default:'Уточняется' }}</p>
+            <ul>{% for update in updates %}
+                <li>{{ update.created_at }} · {{ update.get_status_display }} · {{ update.note }}
+                    {% if update.image %}<a href="{% url 'garage:update_photo' booking.pk update.pk %}">Открыть фото</a>{% endif %}
+                </li>
+            {% empty %}<li>Обновлений пока нет.</li>{% endfor %}</ul>
+        {% elif page == 'garage/order_list.html' %}
+            <ul>{% for item in orders %}
+                <li><a href="{% url 'garage:order_detail' item.pk %}">№ {{ item.pk }}</a> · {{ item.get_status_display }}</li>
+            {% empty %}<li>Заказов пока нет.</li>{% endfor %}</ul>
+        {% elif page == 'garage/order_detail.html' %}
+            <p>№ {{ order.pk }} · {{ order.get_status_display }}</p>
+            <ul>{% for item in items %}<li>{{ item.title }} · {{ item.quantity }} шт. × {{ item.unit_price }} ₽</li>{% endfor %}</ul>
+            <p>Итого: {{ order_total }} ₽</p>
+        {% elif page == 'staff/statistics.html' %}
+            <p>За 168 часов: {{ new_bookings_7d }} заявок, {{ new_orders_7d }} заказов. Просрочено: {{ overdue_bookings_count }}.</p>
+            <p>Без менеджера: {{ unassigned_bookings_count }} заявок, {{ unassigned_orders_count }} заказов.</p>
+            <ul>{% for load in manager_loads %}<li>{{ load.manager }} · {{ load.active_bookings }} заявок · {{ load.active_orders }} заказов</li>{% endfor %}</ul>
+            <p><a href="{% url 'staff:statistics' %}">Все статусы</a></p>
+            <ul>{% for stat in status_counts %}<li><a href="?status={{ stat.status }}">{{ stat.label }} · {{ stat.count }}</a></li>{% endfor %}</ul>
+            <ul>{% for item in bookings %}
+                <li><a href="{% url 'staff:booking_timing' item.pk %}">№ {{ item.pk }}</a> · {{ item.car_model }} · {{ item.get_status_display }} · {{ item.assigned_manager|default:'Без менеджера' }} · email {{ item.email_verified|yesno:'подтвержден,ожидает подтверждения' }}</li>
+            {% empty %}<li>По этому фильтру заявок нет.</li>{% endfor %}</ul>
+            {% if bookings.has_previous %}<a href="?status={{ selected_status }}&amp;page={{ bookings.previous_page_number }}">Назад</a>{% endif %}
+            {% if bookings.has_next %}<a href="?status={{ selected_status }}&amp;page={{ bookings.next_page_number }}">Далее</a>{% endif %}
+        {% elif page == 'staff/booking_timing.html' %}
+            <p>Заявка № {{ booking.pk }}. Расчёт на {{ as_of }}.</p>
+            <ul>{% for stat in status_totals %}<li>{{ stat.label }} · {{ stat.duration_display }}</li>{% endfor %}</ul>
+            <ol>{% for interval in intervals %}
+                <li>{{ interval.label }} · {{ interval.entered_at }} → {% if interval.is_current %}до настоящего момента{% else %}{{ interval.left_at }}{% endif %} · {{ interval.duration_display }}</li>
+            {% endfor %}</ol>
+        {% endif %}
+    </main>
+</body>
+</html>
