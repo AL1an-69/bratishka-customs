@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Личный кабинет — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Личный кабинет</h1>
+<div class="mock-panel"><p>{{ user.first_name }} {{ user.email }}</p>
+            <a href="{% url 'garage:booking_list' %}">Мои заявки ({{ booking_count }})</a>
+            <a href="{% url 'garage:order_list' %}">Мои заказы ({{ order_count }})</a></div>
+</main>
+{% endblock %}

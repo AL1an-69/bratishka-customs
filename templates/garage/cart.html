@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Корзина — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Корзина</h1>
+{% if cart_items %}
+<div class="basket-layout">
+  {% include 'garage/cart_items.html' with editable=True %}
+  <aside class="basket-summary"><h2>Ваша корзина</h2><div class="basket-total"><span>Итого</span><strong>{{ cart_total }} ₽</strong></div>
+    {% if cart_has_unavailable %}<p>Уберите недоступные позиции для оформления.</p>{% else %}<a class="action" href="{% url 'garage:checkout' %}">Перейти к оформлению</a>{% endif %}
+  </aside>
+</div>
+{% else %}<div class="mock-panel"><h2>Корзина пуста</h2><a class="action" href="{% url 'catalog:car_list' %}">В автосалон</a> <a href="{% url 'catalog:service_list' %}#parts-title">К запчастям</a></div>{% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Автосалон — Bratishka Customs{% endblock %}
+{% block scripts %}
+<script defer src="{% static 'js/scroll-reveal.js' %}"></script>
+{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Автосалон</h1>
+{% if has_preview_cars %}<p class="showroom-note">Годы выпуска, цены и списки доработок указаны для примера.</p>{% endif %}
+<div class="car-list">
+{% for listing in listings %}
+  {% with car=listing.car %}
+  <article class="car-listing" id="car-{{ car.pk }}">
+    {% if car.image %}
+      <img src="{{ car.image.url }}" alt="{{ car.title }}" loading="lazy">
+    {% elif listing.photo %}
+      <img src="{% static listing.photo %}" alt="{{ car.title }}" loading="lazy" style="object-position: {{ listing.photo_position }}">
+    {% else %}
+      <div class="catalog-no-photo">Фото пока нет</div>
+    {% endif %}
+    <div class="car-listing-info">
+      <h2><a href="{% url 'catalog:car_detail' car.pk %}">{{ car.title }}</a></h2>
+      {% if listing.photo %}
+        <p>{{ listing.color }}</p>
+        <ul class="car-specs" aria-label="Пример комплектации">{% for spec in listing.specs %}<li>{{ spec }}</li>{% endfor %}</ul>
+      {% else %}<p>{{ car.description|truncatewords:24 }}</p>{% endif %}
+    </div>
+    <div class="car-listing-age"><strong>{{ car.year }}</strong><span>{% if listing.photo and not car.mileage %}Пробег уточняется{% else %}{{ car.mileage }} км{% endif %}</span></div>
+    <div class="car-listing-actions">
+      <p class="car-listing-price">{{ car.price|floatformat:"-2g" }} ₽</p>
+      <form data-cart-action data-add-url="{% url 'garage:cart_add' %}" data-remove-url="{% url 'garage:cart_remove' %}" method="post" action="{% if listing.selected %}{% url 'garage:cart_remove' %}{% else %}{% url 'garage:cart_add' %}{% endif %}">
+        {% csrf_token %}
+        <input type="hidden" name="kind" value="car">
+        <input type="hidden" name="object_id" value="{{ car.pk }}">
+        <input type="hidden" name="return_to" value="showroom">
+        <button class="car-listing-cart" type="submit" aria-pressed="{{ listing.selected|yesno:'true,false' }}">{% if listing.selected %}В корзине{% else %}В корзину{% endif %}</button>
+      </form>
+    </div>
+  </article>
+  {% endwith %}
+{% empty %}<p>Автомобилей пока нет.</p>{% endfor %}
+</div>
+</main>
+{% endblock %}

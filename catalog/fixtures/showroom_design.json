@@ -1,0 +1,74 @@
+[
+  {
+    "model": "catalog.car",
+    "pk": 2001,
+    "fields": {
+      "title": "Жигули с граффити",
+      "description": "Бежевый\nГоночный ковш\nГидроручник\nЗаварка дифференциала\nКрасноярский выворот",
+      "price": "150000.00",
+      "year": 2004,
+      "mileage": 0,
+      "is_available": true
+    }
+  },
+  {
+    "model": "catalog.car",
+    "pk": 2002,
+    "fields": {
+      "title": "Жигули Fresh",
+      "description": "Серебристо-зелёный\nДва ковша\nГидроручник\nКаркас безопасности\nДрифт-рычаги",
+      "price": "350000.00",
+      "year": 2001,
+      "mileage": 0,
+      "is_available": true
+    }
+  },
+  {
+    "model": "catalog.car",
+    "pk": 2003,
+    "fields": {
+      "title": "Жигули с расписным капотом",
+      "description": "Кремовый\nСпортивный руль\nЗаварка дифференциала\nКрасноярский выворот\nУсиленные амортизаторы",
+      "price": "120000.00",
+      "year": 2006,
+      "mileage": 0,
+      "is_available": true
+    }
+  },
+  {
+    "model": "catalog.car",
+    "pk": 2004,
+    "fields": {
+      "title": "Розовые Жигули",
+      "description": "Розовый\nГоночный ковш\nДрифт-рычаги\nЗаниженная подвеска\nКузовной обвес",
+      "price": "190000.00",
+      "year": 2007,
+      "mileage": 0,
+      "is_available": true
+    }
+  },
+  {
+    "model": "catalog.car",
+    "pk": 2005,
+    "fields": {
+      "title": "Жигули Lowlife",
+      "description": "Чёрно-белый\nГидроручник\nЗаварка дифференциала\nУвеличенный выворот\nСпортивный руль",
+      "price": "160000.00",
+      "year": 1998,
+      "mileage": 0,
+      "is_available": true
+    }
+  },
+  {
+    "model": "catalog.car",
+    "pk": 2006,
+    "fields": {
+      "title": "Розовые Жигули с переливами",
+      "description": "Розовый\nГоночный ковш\nГидроручник\nНастроенная подвеска\nРасширенные арки",
+      "price": "210000.00",
+      "year": 2009,
+      "mileage": 0,
+      "is_available": true
+    }
+  }
+]

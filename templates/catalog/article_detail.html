@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ article.title }} — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>{{ article.title }}</h1>
+<p>{{ article.published_at|date:"d.m.Y" }}</p>{% if article.image %}<img class="detail-photo" src="{{ article.image.url }}" alt="{{ article.title }}">{% endif %}<p>{{ article.text|linebreaksbr }}</p>
+</main>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}О нас — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>О нас</h1>
+<section class="split about-intro" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Bratishka Customs</h2>
+        <p>Мы занимаемся классическими Жигулями, от ВАЗ-2101 до ВАЗ-2107. Готовим машины к дрифту на закрытых трассах и меняем внешний вид и салон под характер каждой сборки.</p>
+        <p>Ставим комплекты выворота, настраиваем подвеску, работаем с дифференциалом и гидроручником. Для салона подбираем ковши, ремни и рули, для кузова — обвес, диски и графику.</p>
+        <a class="action" href="{% url 'catalog:service_list' %}">Смотреть услуги</a>
+        <a class="about-works" href="{% url 'catalog:home' %}#works">Посмотреть наши работы</a>
+      </div>
+      <img src="{% static 'media/garage-2107.png' %}" alt="ВАЗ-2107 в гараже" width="1672" height="941">
+    </section>
+</main>
+{% endblock %}

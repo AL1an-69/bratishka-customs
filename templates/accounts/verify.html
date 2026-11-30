@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Подтверждение email — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Подтверждение email</h1>
+<p>Введите код для {{ masked_email }}.</p>{% include 'components/form.html' with submit_label='Подтвердить' %}{% if not can_resend %}<p>Повторная отправка доступна с {{ resend_available_at|date:'H:i:s' }}.</p>{% endif %}
+<form method="post" action="{% url 'accounts:resend_code' %}">
+  {% csrf_token %}<button class="action" type="submit"{% if not can_resend %} disabled{% endif %}>Отправить код повторно</button>
+</form>
+</main>
+{% endblock %}

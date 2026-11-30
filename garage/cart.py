@@ -8,6 +8,21 @@ CART_KEY = "cart"
 CHECKOUT_KEY = "checkout"
 
 
+def _preview_photo(kind, object_id):
+    if kind == "car" and 2001 <= object_id <= 2006:
+        return {"asset": f"media/showroom-car-{object_id - 2000}.png"}
+    if kind != "product":
+        return {}
+    if 1001 <= object_id <= 1009:
+        row, column = divmod(object_id - 1001, 3)
+        return {"sprite": "part-photo", "x": column * 50, "y": row * 50}
+    if object_id in (1010, 1011):
+        return {"sprite": "part-photo part-photo-cockpit", "x": (object_id - 1010) * 100, "y": 0}
+    if object_id == 1012:
+        return {"asset": "media/steering-box-bracket.png"}
+    return {}
+
+
 def position_key(kind, object_id):
     return f"{kind}:{object_id}"
 
@@ -70,6 +85,8 @@ def read_items(session):
             "kind": kind,
             "object_id": object_id,
             "title": record.title if record else fallback_title,
+            "image_url": record.image.url if record and record.image else "",
+            "preview_photo": _preview_photo(kind, object_id) if record and not record.image else {},
             "unit_price": unit_price,
             "quantity": quantity,
             "line_total": unit_price * quantity if unit_price is not None else None,

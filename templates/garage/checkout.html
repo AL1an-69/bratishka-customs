@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Оформление заказа — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Оформление заказа</h1>
+<div class="basket-layout">
+  <div><p>Менеджер согласует получение и условия оплаты.</p>{% include 'components/form.html' with submit_label='Оформить заказ' %}</div>
+  <aside class="basket-summary"><h2>Ваш заказ</h2>
+    {% for item in cart_items %}<p>{{ item.title }} · {{ item.quantity }} шт. · {{ item.line_total }} ₽</p>{% endfor %}
+    <div class="basket-total"><span>Итого</span><strong>{{ cart_total }} ₽</strong></div>
+    <a href="{% url 'garage:cart' %}">Вернуться в корзину</a>
+  </aside>
+</div>
+</main>
+{% endblock %}

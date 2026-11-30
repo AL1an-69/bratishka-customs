@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bratishka Customs{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script defer src="{% static 'js/cart-actions.js' %}" data-cart-url="{% url 'garage:cart' %}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body class="{% block body_class %}inner-page{% endblock %}">
+  {% block intro %}{% endblock %}
+  <div id="site">
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="header">
+      <nav class="nav-left" aria-label="Об ателье и автомобилях"><a href="{% url 'catalog:article_list' %}">О нас</a><a href="{% url 'catalog:car_list' %}">Автосалон</a></nav>
+      <details class="mobile-menu">
+        <summary aria-label="Меню"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav class="dropdown" aria-label="Главная навигация"><a href="{% url 'catalog:article_list' %}">О нас</a><a href="{% url 'catalog:car_list' %}">Автосалон</a><a href="{% url 'catalog:service_list' %}">Услуги</a><a href="{% url 'garage:cart' %}">Корзина</a></nav>
+      </details>
+      <a class="brand header-logo" href="{% url 'catalog:home' %}" aria-label="Bratishka Customs — главная"><img src="{% static 'media/header-logo.jpg' %}" width="1280" height="721" alt=""></a>
+      <div class="nav-right">
+        <nav aria-label="Услуги и покупки"><a href="{% url 'catalog:service_list' %}">Услуги</a><a href="{% url 'garage:cart' %}">Корзина</a></nav>
+        <details class="profile">
+          <summary aria-label="Профиль"><span class="profile-icon" aria-hidden="true"></span></summary>
+          <div class="dropdown">
+            {% if email_session_verified %}
+              <a href="{% url 'garage:dashboard' %}">Кабинет</a>
+              <a href="{% url 'garage:booking_list' %}">Мои заявки</a>
+              <a href="{% url 'garage:order_list' %}">Мои заказы</a>
+              {% if user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+              {% if user.is_superuser %}<a href="{% url 'staff:statistics' %}">Статистика</a>{% endif %}
+              <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Выйти</button></form>
+            {% else %}
+              <a href="{% url 'accounts:login' %}">Войти</a>
+              <a href="{% url 'accounts:register' %}">Зарегистрироваться</a>
+            {% endif %}
+          </div>
+        </details>
+      </div>
+    </header>
+    {% if messages %}<ul class="wrap site-messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand header-logo" href="{% url 'catalog:home' %}" aria-label="Bratishka Customs — главная">
+          <img src="{% static 'media/header-logo.jpg' %}" width="1280" height="721" alt="" loading="lazy">
+        </a>
+        <address class="footer-contacts">
+          <span>hello@bratishka-customs.ru</span>
+          <span>+7 676 767 67 67</span>
+        </address>
+        <small class="footer-copy">© 2026 Bratishka Customs</small>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

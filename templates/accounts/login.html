@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Вход — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Вход</h1>
+{% include 'components/form.html' with submit_label='Войти' %}<p><a href="{% url 'accounts:register' %}">Создать аккаунт</a></p>
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Заявка № {{ booking.pk }} — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Заявка № {{ booking.pk }}</h1>
+<div class="mock-panel"><p>№ {{ booking.pk }} · {{ booking.service }} · {{ booking.car_model }} · {{ booking.get_status_display }} · {{ booking.created_at }}</p>
+            {% if booking.comment %}<p>{{ booking.comment }}</p>{% endif %}
+            <p>Цена: {% if booking.agreed_price is None %}Уточняется{% else %}{{ booking.agreed_price }} ₽{% endif %}</p>
+            <p>Срок: {{ booking.estimated_ready_date|default:'Уточняется' }}</p>
+            <ul>{% for update in updates %}
+                <li>{{ update.created_at }} · {{ update.get_status_display }} · {{ update.note }}
+                    {% if update.image %}<a href="{% url 'garage:update_photo' booking.pk update.pk %}">Открыть фото</a>{% endif %}
+                </li>
+            {% empty %}<li>Обновлений пока нет.</li>{% endfor %}</ul></div>
+</main>
+{% endblock %}

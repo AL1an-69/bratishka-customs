@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}home-page{% endblock %}
+{% block scripts %}
+<script defer src="{% static 'js/site.js' %}"></script>
+<script defer src="{% static 'js/scroll-reveal.js' %}"></script>
+{% endblock %}
+{% block intro %}  <video class="intro" hidden muted playsinline preload="none" aria-hidden="true" disablepictureinpicture data-source="{% static 'media/intro.mp4' %}"></video>{% endblock %}
+{% block content %}
+<main id="content">
+      <section class="hero" aria-label="Жигули на зимней дрифт-трассе">
+        <img src="{% static 'media/mainscreen.png' %}" width="1672" height="941" alt="ZHIGULI — классический ВАЗ в заносе, с янтарными фарами">
+        <a class="scroll-link" href="#atelier">Листайте вниз <span aria-hidden="true">↓</span></a>
+      </section>
+      <div id="atelier" class="marquee">
+        <p class="marquee-text">Делаем лучшие жигули с 2026 года</p>
+        <video class="marquee-video" hidden muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/atelier-loop.mp4' %}"></video>
+        <button class="marquee-toggle" type="button" hidden aria-label="Пауза видео"></button>
+      </div>
+      <section class="wrap section split">
+        <h1>Тюнинг-ателье<br>для классики ВАЗ</h1>
+        <p>Bratishka Customs — проект ателье по подготовке Жигулей к дрифту на закрытых трассах. В центре проекта — классические ВАЗ от 2101 до 2107.</p>
+      </section>
+      <section class="wrap section" id="works">
+        <h2 class="section-heading">Наши лучшие работы</h2>
+        <div class="work-grid">
+          <figure>
+            <div class="work-media">
+              <img src="{% static 'media/car1.png' %}" alt="" loading="lazy" width="1254" height="1254">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/car1.mp4' %}"></video>
+              <button type="button" hidden aria-label="Воспроизвести видео: Red Hot Chili Жига"></button>
+            </div>
+            <figcaption><img class="work-title" src="{% static 'media/red-hot-chili-zhiga.png' %}" alt="Red Hot Chili Жига" width="2172" height="724" loading="lazy"></figcaption>
+          </figure>
+          <figure>
+            <div class="work-media">
+              <img src="{% static 'media/car3.png' %}" alt="" loading="lazy" width="1254" height="1254">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/car3.mp4' %}"></video>
+              <button type="button" hidden aria-label="Воспроизвести видео: Гламурная копейка"></button>
+            </div>
+            <figcaption><img class="work-title" src="{% static 'media/glamurnaya-kopeyka.png' %}" alt="Гламурная копейка" width="2172" height="724" loading="lazy"></figcaption>
+          </figure>
+          <figure>
+            <div class="work-media">
+              <img src="{% static 'media/car2.png' %}" alt="" loading="lazy" width="1254" height="1254">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/car2.mp4' %}"></video>
+              <button type="button" hidden aria-label="Воспроизвести видео: Гончая семёрка"></button>
+            </div>
+            <figcaption><img class="work-title" src="{% static 'media/gonchaya-semyorka.png' %}" alt="Гончая семёрка" width="2172" height="724" loading="lazy"></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="wrap finale" id="finale">
+        <h2><span class="finale-line">ЕСЛИ ЭТО МЕЧТА, ПОЧЕМУ ТЫ ЕЁ</span> <span class="finale-line">НЕ ВЫБРАЛ?<span class="finale-marks" aria-hidden="true">???????????</span></span></h2>
+      </section>
+      <section class="drift-cta" aria-label="Заказ">
+        <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/drift.mp4' %}"></video>
+        <a class="drift-order" href="{% url 'catalog:service_list' %}">Заказать</a>
+      </section>
+</main>
+{% endblock %}

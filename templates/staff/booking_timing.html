@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Время в статусах — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Время в статусах</h1>
+<div class="mock-panel"><p>Заявка № {{ booking.pk }}. Расчёт на {{ as_of }}.</p>
+            <ul>{% for stat in status_totals %}<li>{{ stat.label }} · {{ stat.duration_display }}</li>{% endfor %}</ul>
+            <ol>{% for interval in intervals %}
+                <li>{{ interval.label }} · {{ interval.entered_at }} → {% if interval.is_current %}до настоящего момента{% else %}{{ interval.left_at }}{% endif %} · {{ interval.duration_display }}</li>
+            {% endfor %}</ol></div>
+</main>
+{% endblock %}
