@@ -1,0 +1,6 @@
+{% for product in accessory_products %}
+  {% if product.title == part_title %}
+    <p class="part-price">{{ product.price|floatformat:"-2g" }} ₽</p>
+    {% include 'components/cart_add.html' with item=product kind='product' button_class='part-cart' %}
+  {% endif %}
+{% endfor %}

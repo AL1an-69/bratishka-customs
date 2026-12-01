@@ -1,0 +1,8 @@
+Bratishka Customs · Заявка №{{ booking_number }}
+Услуга: {{ service_title }}
+Автомобиль: {{ car_model }}
+Статус: {{ status_label }}
+{% for change in change_lines %}{{ change }}
+{% endfor %}Открыть заявку: {{ details_url }}
+{% if registration_url %}Регистрация: {{ registration_url }}
+{% endif %}

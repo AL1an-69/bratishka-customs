@@ -1,0 +1,41 @@
+{% load static %}
+<div class="basket-items" aria-label="Позиции в корзине">
+  {% for item in cart_items %}
+  <article class="basket-row">
+    {% if item.image_url %}
+      <div class="basket-photo"><img src="{{ item.image_url }}" alt="" loading="lazy"></div>
+    {% elif item.preview_photo.asset %}
+      <div class="basket-photo"><img src="{% static item.preview_photo.asset %}" alt="" loading="lazy"></div>
+    {% elif item.preview_photo.sprite %}
+      <div class="basket-photo {{ item.preview_photo.sprite }}" aria-hidden="true" style="--part-x: {{ item.preview_photo.x }}%; --part-y: {{ item.preview_photo.y }}%"></div>
+    {% else %}
+      <div class="basket-photo basket-kind">{% if item.kind == 'car' %}Авто{% else %}Товар{% endif %}</div>
+    {% endif %}
+    <div>
+      <h2>{{ item.title }}</h2>
+      {% if item.available %}<p>{{ item.unit_price }} ₽ за шт.</p>{% else %}<p>Позиция недоступна</p>{% endif %}
+    </div>
+    <strong class="basket-subtotal">{% if item.available %}{{ item.line_total }} ₽{% endif %}</strong>
+    <div class="basket-controls">
+      {% if editable and item.kind == 'product' and item.available %}
+      <form method="post" action="{% url 'garage:cart_update' %}" class="quantity-control">
+        {% csrf_token %}
+        <input type="hidden" name="kind" value="{{ item.kind }}">
+        <input type="hidden" name="object_id" value="{{ item.object_id }}">
+        <button name="quantity" value="{{ item.quantity|add:'-1' }}" aria-label="Уменьшить количество"{% if item.quantity <= 1 %} disabled{% endif %}>−</button>
+        <span>{{ item.quantity }}</span>
+        <button name="quantity" value="{{ item.quantity|add:'1' }}" aria-label="Увеличить количество"{% if item.quantity >= 99 %} disabled{% endif %}>+</button>
+      </form>
+      {% else %}<span>{{ item.quantity }} шт.</span>{% endif %}
+      {% if editable %}
+      <form method="post" action="{% url 'garage:cart_remove' %}">
+        {% csrf_token %}
+        <input type="hidden" name="kind" value="{{ item.kind }}">
+        <input type="hidden" name="object_id" value="{{ item.object_id }}">
+        <button type="submit" class="car-listing-cart part-cart">Убрать</button>
+      </form>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>

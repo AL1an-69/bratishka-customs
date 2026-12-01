@@ -1,0 +1,6 @@
+<form method="post" class="mock-panel mock-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <button class="action" type="submit">{{ submit_label }}</button>
+</form>

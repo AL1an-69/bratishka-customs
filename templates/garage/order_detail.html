@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Заказ № {{ order.pk }} — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Заказ № {{ order.pk }}</h1>
+<div class="mock-panel"><p>№ {{ order.pk }} · {{ order.get_status_display }}</p>
+            <ul>{% for item in items %}<li>{{ item.title }} · {{ item.quantity }} шт. × {{ item.unit_price }} ₽</li>{% endfor %}</ul>
+            <p>Итого: {{ order_total }} ₽</p></div>
+</main>
+{% endblock %}

@@ -4,8 +4,9 @@ from pathlib import Path
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import OperationalError, transaction
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from accounts.codes import ChallengeError, issue_challenge, pending_challenge
@@ -90,11 +91,17 @@ def submitted(request):
 
 @require_safe
 def cart_view(request):
+    if request.headers.get("Accept") == "application/json":
+        response = JsonResponse({"quantities": session_cart.read_quantities(request.session)})
+        response["Cache-Control"] = "no-store"
+        return response
     items = session_cart.read_items(request.session)
     return render(request, "garage/cart.html", session_cart.cart_context(items))
 
 
 def _cart_error(request, error):
+    if request.headers.get("Accept") == "application/json":
+        return JsonResponse({"error": error}, status=400)
     messages.error(request, error)
     return redirect("garage:cart")
 
@@ -120,6 +127,10 @@ def cart_add(request):
 
     quantities[key] = quantity
     session_cart.store_quantities(request.session, quantities)
+    if request.headers.get("Accept") == "application/json":
+        return JsonResponse({"quantity": quantity})
+    if request.POST.get("return_to") == "showroom":
+        return redirect(f"{reverse('catalog:car_list')}#car-{object_id}")
     return redirect("garage:cart")
 
 
@@ -136,6 +147,8 @@ def cart_update(request):
 
     quantities[key] = form.cleaned_data["quantity"]
     session_cart.store_quantities(request.session, quantities)
+    if request.headers.get("Accept") == "application/json":
+        return JsonResponse({"quantity": quantities[key]})
     return redirect("garage:cart")
 
 
@@ -145,10 +158,15 @@ def cart_remove(request):
     if not form.is_valid():
         return _cart_error(request, "Эту позицию не удалось убрать из корзины.")
 
-    key = session_cart.position_key(form.cleaned_data["kind"], form.cleaned_data["object_id"])
+    object_id = form.cleaned_data["object_id"]
+    key = session_cart.position_key(form.cleaned_data["kind"], object_id)
     quantities = session_cart.read_quantities(request.session)
     quantities.pop(key, None)
     session_cart.store_quantities(request.session, quantities)
+    if request.headers.get("Accept") == "application/json":
+        return JsonResponse({"quantity": 0})
+    if request.POST.get("return_to") == "showroom":
+        return redirect(f"{reverse('catalog:car_list')}#car-{object_id}")
     return redirect("garage:cart")
 
 

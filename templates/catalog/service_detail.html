@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ service.title }} — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>{{ service.title }}</h1>
+{% if service.image %}<img class="detail-photo" src="{{ service.image.url }}" alt="{{ service.title }}">{% endif %}
+<p>{{ service.description|linebreaksbr }}</p><p>От {{ service.price }} ₽</p><a class="action" href="{% url 'garage:booking_create' %}?service={{ service.pk }}">Оставить заявку</a>
+</main>
+{% endblock %}

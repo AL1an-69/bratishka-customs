@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Статистика — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Статистика</h1>
+<div class="mock-panel"><p>За 168 часов: {{ new_bookings_7d }} заявок, {{ new_orders_7d }} заказов. Просрочено: {{ overdue_bookings_count }}.</p>
+            <p>Без менеджера: {{ unassigned_bookings_count }} заявок, {{ unassigned_orders_count }} заказов.</p>
+            <ul>{% for load in manager_loads %}<li>{{ load.manager }} · {{ load.active_bookings }} заявок · {{ load.active_orders }} заказов</li>{% endfor %}</ul>
+            <p><a href="{% url 'staff:statistics' %}">Все статусы</a></p>
+            <ul>{% for stat in status_counts %}<li><a href="?status={{ stat.status }}">{{ stat.label }} · {{ stat.count }}</a></li>{% endfor %}</ul>
+            <ul>{% for item in bookings %}
+                <li><a href="{% url 'staff:booking_timing' item.pk %}">№ {{ item.pk }}</a> · {{ item.car_model }} · {{ item.get_status_display }} · {{ item.assigned_manager|default:'Без менеджера' }} · email {{ item.email_verified|yesno:'подтвержден,ожидает подтверждения' }}</li>
+            {% empty %}<li>По этому фильтру заявок нет.</li>{% endfor %}</ul>
+            {% if bookings.has_previous %}<a href="?status={{ selected_status }}&amp;page={{ bookings.previous_page_number }}">Назад</a>{% endif %}
+            {% if bookings.has_next %}<a href="?status={{ selected_status }}&amp;page={{ bookings.next_page_number }}">Далее</a>{% endif %}</div>
+</main>
+{% endblock %}

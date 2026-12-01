@@ -1,0 +1,134 @@
+[
+  {
+    "model": "catalog.product",
+    "pk": 1001,
+    "fields": {
+      "title": "Трубчатые рычаги передней подвески",
+      "description": "Комплект из 4 рычагов для дрифта",
+      "price": "12000.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1002,
+    "fields": {
+      "title": "Укороченные рулевые сошки",
+      "description": "2 шт. · −30 или −50 мм",
+      "price": "2400.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1003,
+    "fields": {
+      "title": "Удлинённые сгоны рулевых тяг",
+      "description": "Комплект из 2 шт.",
+      "price": "1500.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1004,
+    "fields": {
+      "title": "Вертикальный гидроручник",
+      "description": "Цилиндр 0,625″ или 0,7″",
+      "price": "6250.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1005,
+    "fields": {
+      "title": "Переходник спортивного руля",
+      "description": "Для ВАЗ 2101–2107",
+      "price": "1350.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1006,
+    "fields": {
+      "title": "Спортивный руль с вылетом",
+      "description": "Ø 330–350 мм · замша или экокожа",
+      "price": "5400.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1007,
+    "fields": {
+      "title": "Маятниковый рычаг на подшипниках",
+      "description": "Для ВАЗ 2101–2107",
+      "price": "2100.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1008,
+    "fields": {
+      "title": "Регулируемая тяга Панара",
+      "description": "Для заднего моста ВАЗ 2101–2107",
+      "price": "3100.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1009,
+    "fields": {
+      "title": "Колёсные проставки со шпильками",
+      "description": "4×98 · 20–30 мм · 2 шт.",
+      "price": "4100.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1010,
+    "fields": {
+      "title": "Гоночный ковш",
+      "description": "Чёрное спортивное сиденье",
+      "price": "17000.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1011,
+    "fields": {
+      "title": "Четырёхточечные ремни",
+      "description": "Красные · Комплект на одно сиденье",
+      "price": "3000.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1012,
+    "fields": {
+      "title": "Усилитель рулевого редуктора",
+      "description": "Кронштейн для ВАЗ 2101–2107",
+      "price": "850.00",
+      "category": "accessory",
+      "is_active": true
+    }
+  }
+]

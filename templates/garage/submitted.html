@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Обращение принято — Bratishka Customs{% endblock %}
+{% block content %}
+<main id="content" class="wrap mock-page mock-page-compact">
+<h1>Обращение принято</h1>
+<p>Обращение сохранено.</p>{% if email_session_verified %}<a class="action" href="{% url 'garage:dashboard' %}">В личный кабинет</a>{% else %}<a class="action" href="{% url 'catalog:home' %}">На главную</a>{% endif %}
+</main>
+{% endblock %}

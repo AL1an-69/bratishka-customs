@@ -2,6 +2,8 @@ from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
+from garage.cart import position_key, read_quantities
+
 from .models import Article, Car, Product, Service, WorkExample
 
 
@@ -15,8 +17,26 @@ def home(request):
 
 @require_safe
 def car_list(request):
+    cars = Car.objects.filter(is_available=True).order_by("pk")
+    quantities = read_quantities(request.session)
+    listings = []
+    positions = ("50% 75%", "50% 60%", "50% 63%", "50% 63%", "50% 55%", "50% 57%")
+    for car in cars:
+        photo_index = car.pk - 2001
+        preview = 0 <= photo_index < len(positions)
+        lines = car.description.splitlines()
+        listings.append({
+            "car": car,
+            "selected": position_key("car", car.pk) in quantities,
+            "photo": f"media/showroom-car-{photo_index + 1}.png" if preview else "",
+            "photo_position": positions[photo_index] if preview else "center",
+            "color": lines[0] if preview and lines else "",
+            "specs": lines[1:] if preview else [],
+        })
     return render(request, "catalog/car_list.html", {
-        "cars": Car.objects.filter(is_available=True),
+        "cars": cars,
+        "listings": listings,
+        "has_preview_cars": any(listing["photo"] for listing in listings),
     })
 
 
@@ -30,6 +50,7 @@ def car_detail(request, pk):
 def service_list(request):
     return render(request, "catalog/service_list.html", {
         "services": Service.objects.filter(is_active=True),
+        "accessory_products": Product.objects.filter(is_active=True, category=Product.Category.ACCESSORY),
     })
 
 
