@@ -2,7 +2,7 @@
 {% load static %}
 {% block body_class %}home-page{% endblock %}
 {% block scripts %}
-<script defer src="{% static 'js/site.js' %}"></script>
+<script defer src="{% static 'js/site.js' %}?v=2"></script>
 <script defer src="{% static 'js/scroll-reveal.js' %}"></script>
 {% endblock %}
 {% block intro %}  <video class="intro" hidden muted playsinline preload="none" aria-hidden="true" disablepictureinpicture data-source="{% static 'media/intro.mp4' %}"></video>{% endblock %}
@@ -36,7 +36,7 @@
                 {% endif %}
                 {% if card.video %}
                   <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static card.video %}"></video>
-                  <button type="button" hidden aria-label="Воспроизвести видео: {{ card.work.get_showcase_display }}"></button>
+                  <button type="button" hidden data-title="{{ card.work.get_showcase_display }}" aria-label="Воспроизвести видео: {{ card.work.get_showcase_display }}"></button>
                 {% endif %}
               </div>
               <figcaption class="work-caption">
