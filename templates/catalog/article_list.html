@@ -11,8 +11,24 @@
         <p>Ставим комплекты выворота, настраиваем подвеску, работаем с дифференциалом и гидроручником. Для салона подбираем ковши, ремни и рули, для кузова — обвес, диски и графику.</p>
         <a class="action" href="{% url 'catalog:service_list' %}">Смотреть услуги</a>
         <a class="about-works" href="{% url 'catalog:home' %}#works">Посмотреть наши работы</a>
+        <a class="about-works" href="#news">Читать новости</a>
       </div>
       <img src="{% static 'media/garage-2107.png' %}" alt="ВАЗ-2107 в гараже" width="1672" height="941">
+    </section>
+    <section class="section news-section" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">Новости</h2>
+      <div class="mock-grid">
+        {% for article in articles %}
+          <article class="mock-panel news-card">
+            {% if article.image %}<img src="{{ article.image.url }}" alt="" loading="lazy">{% endif %}
+            <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:'d.m.Y' }}</time>
+            <h3><a href="{% url 'catalog:article_detail' article.pk %}">{{ article.title }}</a></h3>
+            <p>{{ article.text|truncatewords:24 }}</p>
+          </article>
+        {% empty %}
+          <p>Пока нет опубликованных новостей.</p>
+        {% endfor %}
+      </div>
     </section>
 </main>
 {% endblock %}

@@ -1,11 +1,38 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends 'garage/account_base.html' %}
+
 {% block title %}Личный кабинет — Bratishka Customs{% endblock %}
-{% block content %}
-<main id="content" class="wrap mock-page mock-page-compact">
-<h1>Личный кабинет</h1>
-<div class="mock-panel"><p>{{ user.first_name }} {{ user.email }}</p>
-            <a href="{% url 'garage:booking_list' %}">Мои заявки ({{ booking_count }})</a>
-            <a href="{% url 'garage:order_list' %}">Мои заказы ({{ order_count }})</a></div>
-</main>
+{% block account_title %}Личный кабинет{% endblock %}
+
+{% block account_intro %}
+<div class="account-identity">
+  {% if user.get_full_name %}<strong>{{ user.get_full_name }}</strong>{% endif %}
+  <span>{{ user.email }}</span>
+</div>
+{% endblock %}
+
+{% block account_content %}
+<div class="account-grid">
+  <article class="account-panel account-summary">
+    <div class="account-summary-title">
+      <h2>Мои заявки</h2>
+      <strong class="account-count" aria-label="Всего заявок: {{ booking_count }}">{{ booking_count }}</strong>
+    </div>
+    <p>Ход работ, сроки и фотографии от менеджера.</p>
+    <div class="account-actions">
+      <a class="account-button" href="{% url 'garage:booking_list' %}">Открыть заявки</a>
+      <a class="account-link" href="{% url 'garage:booking_create' %}">Новая заявка</a>
+    </div>
+  </article>
+  <article class="account-panel account-summary">
+    <div class="account-summary-title">
+      <h2>Мои заказы</h2>
+      <strong class="account-count" aria-label="Всего заказов: {{ order_count }}">{{ order_count }}</strong>
+    </div>
+    <p>Состав, стоимость и текущий статус заказов.</p>
+    <div class="account-actions">
+      <a class="account-button" href="{% url 'garage:order_list' %}">Открыть заказы</a>
+      <a class="account-link" href="{% url 'catalog:product_list' %}">В магазин</a>
+    </div>
+  </article>
+</div>
 {% endblock %}

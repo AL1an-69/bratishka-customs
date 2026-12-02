@@ -4,13 +4,21 @@
 {% block content %}
 <main id="content" class="wrap mock-page mock-page-compact">
 <h1>Оформление заказа</h1>
+{% if cart_items %}
 <div class="basket-layout">
-  <div><p>Менеджер согласует получение и условия оплаты.</p>{% include 'components/form.html' with submit_label='Оформить заказ' %}</div>
+  {% if cart_can_checkout %}
+    <div><p>Менеджер согласует получение и условия оплаты.</p>{% include 'components/form.html' with submit_label='Оформить заказ' %}</div>
+  {% else %}
+    <div class="mock-panel"><p>Некоторые позиции недоступны. Уберите их из корзины.</p></div>
+  {% endif %}
   <aside class="basket-summary"><h2>Ваш заказ</h2>
-    {% for item in cart_items %}<p>{{ item.title }} · {{ item.quantity }} шт. · {{ item.line_total }} ₽</p>{% endfor %}
-    <div class="basket-total"><span>Итого</span><strong>{{ cart_total }} ₽</strong></div>
+    {% for item in cart_items %}<p>{{ item.title }} · {{ item.quantity }} шт. · {% if item.available %}{{ item.line_total }} ₽{% else %}Позиция недоступна{% endif %}</p>{% endfor %}
+    <div class="basket-total"><span>{% if cart_has_unavailable %}Сумма доступных позиций{% else %}Итого{% endif %}</span><strong>{{ cart_total }} ₽</strong></div>
     <a href="{% url 'garage:cart' %}">Вернуться в корзину</a>
   </aside>
 </div>
+{% else %}
+  <div class="mock-panel"><p>Корзина пуста.</p><a class="action" href="{% url 'garage:cart' %}">Вернуться в корзину</a></div>
+{% endif %}
 </main>
 {% endblock %}

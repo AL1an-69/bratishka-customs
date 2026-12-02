@@ -29,13 +29,7 @@
     <div class="car-listing-age"><strong>{{ car.year }}</strong><span>{% if listing.photo and not car.mileage %}Пробег уточняется{% else %}{{ car.mileage }} км{% endif %}</span></div>
     <div class="car-listing-actions">
       <p class="car-listing-price">{{ car.price|floatformat:"-2g" }} ₽</p>
-      <form data-cart-action data-add-url="{% url 'garage:cart_add' %}" data-remove-url="{% url 'garage:cart_remove' %}" method="post" action="{% if listing.selected %}{% url 'garage:cart_remove' %}{% else %}{% url 'garage:cart_add' %}{% endif %}">
-        {% csrf_token %}
-        <input type="hidden" name="kind" value="car">
-        <input type="hidden" name="object_id" value="{{ car.pk }}">
-        <input type="hidden" name="return_to" value="showroom">
-        <button class="car-listing-cart" type="submit" aria-pressed="{{ listing.selected|yesno:'true,false' }}">{% if listing.selected %}В корзине{% else %}В корзину{% endif %}</button>
-      </form>
+      {% include 'components/car_cart.html' with car=car selected=listing.selected return_to='showroom' %}
     </div>
   </article>
   {% endwith %}

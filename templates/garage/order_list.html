@@ -1,11 +1,27 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends 'garage/account_base.html' %}
+
 {% block title %}Мои заказы — Bratishka Customs{% endblock %}
-{% block content %}
-<main id="content" class="wrap mock-page mock-page-compact">
-<h1>Мои заказы</h1>
-<div class="mock-panel"><ul>{% for item in orders %}
-                <li><a href="{% url 'garage:order_detail' item.pk %}">№ {{ item.pk }}</a> · {{ item.get_status_display }}</li>
-            {% empty %}<li>Заказов пока нет.</li>{% endfor %}</ul></div>
-</main>
+{% block account_title %}Мои заказы{% endblock %}
+
+{% block account_content %}
+<div class="account-list">
+  {% for order in orders %}
+    <article class="account-panel account-record">
+      <div>
+        <h2><a href="{% url 'garage:order_detail' order.pk %}">Заказ №{{ order.pk }}</a></h2>
+        <p><time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:'j E Y' }}</time></p>
+      </div>
+      <span class="account-status" data-status="{{ order.status }}">{{ order.get_status_display }}</span>
+    </article>
+  {% empty %}
+    <section class="account-panel account-empty">
+      <h2>Заказов пока нет</h2>
+      <p>Оформленные заказы появятся здесь.</p>
+      <div class="account-actions">
+        <a class="account-button" href="{% url 'catalog:product_list' %}">В магазин</a>
+        <a class="account-link" href="{% url 'catalog:car_list' %}">В автосалон</a>
+      </div>
+    </section>
+  {% endfor %}
+</div>
 {% endblock %}

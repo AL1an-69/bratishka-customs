@@ -1,0 +1,12 @@
+{% url 'garage:cart_add' as add_url %}
+{% url 'garage:cart_remove' as remove_url %}
+<form data-cart-action data-add-url="{{ add_url }}" data-remove-url="{{ remove_url }}"
+      method="post" action="{% if selected %}{{ remove_url }}{% else %}{{ add_url }}{% endif %}">
+  {% csrf_token %}
+  <input type="hidden" name="kind" value="car">
+  <input type="hidden" name="object_id" value="{{ car.pk }}">
+  {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
+  <button class="car-listing-cart" type="submit" aria-pressed="{{ selected|yesno:'true,false' }}">
+    {% if selected %}В корзине{% else %}В корзину{% endif %}
+  </button>
+</form>

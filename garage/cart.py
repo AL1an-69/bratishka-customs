@@ -3,14 +3,16 @@ import secrets
 from decimal import Decimal
 
 from catalog.models import Car, Product
+from catalog.photos import showroom_photo
 
 CART_KEY = "cart"
 CHECKOUT_KEY = "checkout"
 
 
-def _preview_photo(kind, object_id):
-    if kind == "car" and 2001 <= object_id <= 2006:
-        return {"asset": f"media/showroom-car-{object_id - 2000}.png"}
+def preview_photo(kind, object_id):
+    if kind == "car":
+        asset = showroom_photo(object_id)
+        return {"asset": asset} if asset else {}
     if kind != "product":
         return {}
     if 1001 <= object_id <= 1009:
@@ -86,7 +88,7 @@ def read_items(session):
             "object_id": object_id,
             "title": record.title if record else fallback_title,
             "image_url": record.image.url if record and record.image else "",
-            "preview_photo": _preview_photo(kind, object_id) if record and not record.image else {},
+            "preview_photo": preview_photo(kind, object_id) if record and not record.image else {},
             "unit_price": unit_price,
             "quantity": quantity,
             "line_total": unit_price * quantity if unit_price is not None else None,
@@ -96,13 +98,15 @@ def read_items(session):
 
 
 def cart_context(items):
+    has_unavailable = any(not item["available"] for item in items)
     return {
         "cart_items": items,
         "cart_total": sum(
-            (item["line_total"] for item in items if item["line_total"] is not None),
+            (item["line_total"] for item in items if item["available"]),
             Decimal("0.00"),
         ),
-        "cart_has_unavailable": any(not item["available"] for item in items),
+        "cart_has_unavailable": has_unavailable,
+        "cart_can_checkout": bool(items) and not has_unavailable,
     }
 
 

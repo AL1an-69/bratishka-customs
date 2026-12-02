@@ -1,11 +1,25 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}{{ car.title }} — Bratishka Customs{% endblock %}
+
 {% block content %}
 <main id="content" class="wrap mock-page mock-page-compact">
-<h1>{{ car.title }}</h1>
-{% if car.image %}<img class="detail-photo" src="{{ car.image.url }}" alt="{{ car.title }}">{% else %}<p>Фото пока нет.</p>{% endif %}
-<p>{{ car.year }} г. · {{ car.mileage }} км</p><p>{{ car.description|linebreaksbr }}</p><p>{{ car.price }} ₽</p>
-{% include 'components/cart_add.html' with item=car kind='car' %}
+  <p><a href="{% url 'catalog:car_list' %}">← В автосалон</a></p>
+  <h1>{{ car.title }}</h1>
+  <article class="car-detail mock-panel">
+    {% if car.image %}
+      <img class="detail-photo" src="{{ car.image.url }}" alt="{{ car.title }}">
+    {% elif photo %}
+      <img class="detail-photo" src="{% static photo %}" alt="{{ car.title }}">
+    {% else %}
+      <div class="catalog-no-photo">Фото пока нет</div>
+    {% endif %}
+    <div>
+      <p>{{ car.year }} г. · {% if photo and not car.mileage %}Пробег уточняется{% else %}{{ car.mileage }} км{% endif %}</p>
+      <p>{{ car.description|linebreaksbr }}</p>
+      <p class="car-detail-price">{{ car.price|floatformat:'-2g' }} ₽</p>
+      {% include 'components/car_cart.html' with car=car selected=selected %}
+    </div>
+  </article>
 </main>
 {% endblock %}

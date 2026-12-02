@@ -1,0 +1,220 @@
+.account-page #site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.account {
+  flex: 1;
+  max-width: 70rem;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 7vw, 6rem);
+  overflow-wrap: anywhere;
+}
+
+.account-header {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background-color: #0c171a;
+}
+
+.account-header-home {
+  background-image:
+    linear-gradient(90deg, #0c171a 10%, #0c171af2 40%, #0c171a72 100%),
+    url("../media/garage-2107.png");
+  background-position: center, right 55%;
+  background-size: cover;
+}
+
+.account h1 { font-size: clamp(2.15rem, 6vw, 4.65rem); }
+.account h2 { font-size: clamp(1.45rem, 2.8vw, 2.15rem); }
+.account h3 { font-size: 1.1rem; }
+.account p { margin: .55rem 0 0; }
+
+.account-identity {
+  display: grid;
+  gap: .15rem;
+  margin-top: .9rem;
+}
+
+.account-identity span, .account-meta { color: var(--muted); }
+
+.account-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem clamp(.25rem, 2vw, 1.25rem);
+  margin: .65rem 0 clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.account-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .5rem clamp(.45rem, 2vw, .95rem);
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account-nav a:hover, .account-nav [aria-current] { color: var(--accent); }
+.account-nav [aria-current] { border-bottom-color: var(--accent); }
+
+.account-grid, .account-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.account-detail {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+}
+
+.account-list { display: grid; gap: .75rem; }
+
+.account-panel {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: #0c171a;
+}
+
+.account-summary { display: flex; flex-direction: column; }
+.account-summary p, .account-empty p, .account-record p { color: var(--muted); }
+
+.account-summary-title, .account-section-heading, .account-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+}
+
+.account-record h2 { margin-top: .25rem; }
+.account-record h2 a { text-decoration: none; }
+.account-record h2 a:hover { text-decoration: underline; }
+.account-record p:first-child { margin-top: 0; }
+
+.account-count, .account-amount {
+  color: var(--accent);
+  font: 700 clamp(1.4rem, 3vw, 2.2rem)/1.2 var(--display);
+}
+
+.account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.account-summary .account-actions { margin-top: auto; padding-top: 1.4rem; }
+.account-empty .account-actions, .account-section-actions { margin-top: 1rem; }
+
+.account-button, .account-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.account-button {
+  padding: .45rem .85rem;
+  border: 1px solid #ff9a5570;
+  border-radius: .55rem;
+  background: #39261e;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.account-button:hover { background: var(--accent); color: var(--ink); }
+.account-link { color: var(--paper); }
+.account-back { margin-bottom: .65rem; }
+
+.account-status {
+  display: inline-block;
+  max-width: 100%;
+  padding: .25rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.account-status[data-status="new"],
+.account-status[data-status="in_progress"],
+.account-status[data-status="preparing"],
+.account-status[data-status="waiting_parts"] {
+  border-color: #ff9a5555;
+  background: #39261e;
+  color: var(--accent);
+}
+
+.account-status[data-status="ready"], .account-status[data-status="completed"] {
+  border-color: #35614b;
+  background: #182b25;
+  color: #b7e5c7;
+}
+
+.account-status[data-status="cancelled"] {
+  border-color: #784b48;
+  background: #332221;
+  color: #f0bcb6;
+}
+
+.account-facts { margin: 1rem 0 0; }
+.account-facts div { padding: .65rem 0; border-top: 1px solid var(--line); }
+.account-facts dt { color: var(--muted); font-size: .9rem; }
+.account-facts dd { margin: .15rem 0 0; font-weight: 650; }
+.account-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+.account-timeline, .account-order-items { padding: 0; margin: 1rem 0 0; list-style: none; }
+.account-timeline { margin-left: .35rem; padding-left: 1rem; border-left: 1px solid var(--line); }
+.account-timeline li { position: relative; }
+.account-timeline li + li { margin-top: 1.4rem; }
+.account-timeline li::before {
+  content: "";
+  position: absolute;
+  top: .55rem;
+  left: -1.32rem;
+  width: .56rem;
+  height: .56rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.account-timeline h3 { margin-top: .3rem; }
+.account-photo { display: block; width: fit-content; max-width: min(100%, 22rem); margin-top: .7rem; }
+.account-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 16rem;
+  margin-bottom: .3rem;
+  border-radius: .55rem;
+  object-fit: contain;
+}
+
+.account-order-items li, .account-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--line);
+}
+
+.account-order-items li div { display: grid; gap: .15rem; }
+.account-order-items li span { color: var(--muted); }
+.account .account-total { margin: 0; padding-bottom: 0; }
+
+@media (max-width: 700px) {
+  .account-grid, .account-detail { grid-template-columns: 1fr; }
+  .account-header-home {
+    background-image:
+      linear-gradient(90deg, #0c171af7, #0c171ac9),
+      url("../media/garage-2107.png");
+  }
+}
+
+@media (max-width: 380px) {
+  .account { width: calc(100% - 1.5rem); }
+  .account-nav a { font-size: .9rem; }
+}

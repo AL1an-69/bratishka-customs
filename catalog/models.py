@@ -80,10 +80,16 @@ class Product(models.Model):
 
 
 class WorkExample(models.Model):
+    class Showcase(models.TextChoices):
+        RED_HOT = 'red_hot', 'Red Hot Chili Жига'
+        GLAM = 'glam', 'Гламурная копейка'
+        SEVEN = 'seven', 'Гончая семёрка'
+
     title = models.CharField('название', max_length=150)
     car_model = models.CharField('модель автомобиля', max_length=100)
     description = models.TextField('описание')
     image = models.ImageField('фотография', upload_to='works/', blank=True, validators=[validate_image])
+    showcase = models.CharField('медиа из демокаталога', max_length=10, choices=Showcase.choices, blank=True)
     is_published = models.BooleanField('опубликован', default=True)
 
     class Meta:

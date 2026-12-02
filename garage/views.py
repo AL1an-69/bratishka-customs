@@ -238,13 +238,17 @@ def checkout(request):
                 return redirect("garage:submitted")
 
     items = session_cart.read_items(request.session)
+    context = session_cart.cart_context(items)
+    if not context["cart_can_checkout"]:
+        return render(request, "garage/checkout.html", context)
+
     token = session_cart.checkout_token(request.session, items)
     if request.method == "POST":
         form.data = form.data.copy()
         form.data["checkout_token"] = token
     else:
         form = CheckoutForm(user=user, initial={"checkout_token": token})
-    return render(request, "garage/checkout.html", {"form": form, **session_cart.cart_context(items)})
+    return render(request, "garage/checkout.html", {"form": form, **context})
 
 
 @require_safe

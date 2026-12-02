@@ -7,196 +7,65 @@
 {% endblock %}
 {% block content %}
 <main id="content" class="wrap mock-page mock-page-compact">
-<h1>Услуги</h1>
-<div class="mock-grid service-primary" role="group" aria-label="Основные услуги">
-      <article class="service-card">
-        <button class="service-card-toggle" type="button" aria-label="Описание услуги «Заварка дифференциала»" aria-pressed="false"></button>
-        <div class="service-card-turn">
-          <div class="service-face service-front">
-            <video muted loop playsinline preload="metadata" aria-hidden="true" src="{% static 'media/differential-welding.mp4' %}"></video>
-            <h2>Заварка дифференциала</h2>
-          </div>
-          <div class="service-face service-back">
-            <div><p>Заварка редуктора для дрифта на закрытой трассе или установка червячного либо дискового самоблока.</p>
-              <a class="action service-cart" href="{% url 'garage:booking_create' %}">Оставить заявку</a>
+  <h1>Услуги</h1>
+  {% if featured_services or other_services %}
+    <p>Цены указаны за базовые работы. Стоимость согласует менеджер.</p>
+  {% else %}
+    <p>Услуг пока нет.</p>
+  {% endif %}
+  {% if featured_services %}
+    <div class="mock-grid service-primary" role="group" aria-label="Основные услуги">
+      {% for item in featured_services %}
+        <article class="service-card">
+          <button class="service-card-toggle" type="button" aria-label="Описание услуги «{{ item.service.title }}»" aria-pressed="false"></button>
+          <div class="service-card-turn">
+            <div class="service-face service-front">
+              <video muted loop playsinline preload="metadata" aria-hidden="true" src="{% static item.video %}"></video>
+              <h2>{{ item.service.title }}</h2>
+            </div>
+            <div class="service-face service-back">
+              <div>
+                <p>{{ item.service.description|truncatewords:24 }}</p>
+                <p>От {{ item.service.price|floatformat:'-2g' }} ₽</p>
+                <a class="action service-cart" href="{% url 'garage:booking_create' %}?service={{ item.service.pk }}">Оставить заявку</a>
+                <p><a class="service-cart" href="{% url 'catalog:service_detail' item.service.pk %}">Подробнее</a></p>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
-      <article class="service-card">
-        <button class="service-card-toggle" type="button" aria-label="Описание услуги «Установка выворота»" aria-pressed="false"></button>
-        <div class="service-card-turn">
-          <div class="service-face service-front">
-            <video muted loop playsinline preload="metadata" aria-hidden="true" src="{% static 'media/steering-angle.mp4' %}"></video>
-            <h2>Установка выворота</h2>
-          </div>
-          <div class="service-face service-back">
-            <div><p>Монтаж комплектов рычагов ST Auto, Clubturbo, Турботема, We Ride или «Красноярский выворот». Устанавливаем укороченные сошки и регулируемые рулевые тяги.</p>
-              <a class="action service-cart" href="{% url 'garage:booking_create' %}">Оставить заявку</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="service-card">
-        <button class="service-card-toggle" type="button" aria-label="Описание услуги «Внешняя кастомизация»" aria-pressed="false"></button>
-        <div class="service-card-turn">
-          <div class="service-face service-front">
-            <video muted loop playsinline preload="metadata" aria-hidden="true" src="{% static 'media/exterior-customization.mp4' %}"></video>
-            <h2>Внешняя кастомизация</h2>
-          </div>
-          <div class="service-face service-back">
-            <div><p>Оформляем кузов: подбираем обвес, диски и графику под проект.</p>
-              <a class="action service-cart" href="{% url 'garage:booking_create' %}">Оставить заявку</a>
-            </div>
-          </div>
-        </div>
-      </article>
+        </article>
+      {% endfor %}
     </div>
-
+    <noscript>
+      <ul>
+        {% for item in featured_services %}
+          <li><a href="{% url 'catalog:service_detail' item.service.pk %}">{{ item.service.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </noscript>
+  {% endif %}
+  {% if other_services %}
     <div class="mock-grid service-secondary" role="group" aria-label="Другие услуги">
-      <article class="mock-panel">
-        <h2>Развал-схождение</h2>
-        <p>Настраиваем кастер, развал и схождение под стиль езды и покрытие — лёд или асфальт.</p>
-      </article>
-      <article class="mock-panel">
-        <h2>Установка гидроручника</h2>
-        <p>Подбираем схему под сборку: подключение к тормозной системе или отдельный контур со вторыми задними суппортами.</p>
-      </article>
-      <article class="mock-panel">
-        <h2>Свап двигателя</h2>
-        <p>Установка 16-клапанных двигателей ВАЗ-21124 или ВАЗ-21126 в классические Жигули.</p>
-      </article>
-      <article class="mock-panel">
-        <h2>Гоночный салон</h2>
-        <p>Изготавливаем салазки или кронштейны под ковши, устанавливаем четырёхточечные ремни и спортивные рули.</p>
-      </article>
+      {% for service in other_services %}
+        <article class="mock-panel">
+          <h2><a href="{% url 'catalog:service_detail' service.pk %}">{{ service.title }}</a></h2>
+          <p>{{ service.description|truncatewords:24 }}</p>
+          <p>От {{ service.price|floatformat:'-2g' }} ₽</p>
+          <a class="action service-cart" href="{% url 'garage:booking_create' %}?service={{ service.pk }}">Оставить заявку</a>
+        </article>
+      {% endfor %}
     </div>
-
-    <section class="parts" aria-labelledby="parts-title">
-      <h2 id="parts-title">Запчасти для Жигулей</h2>
-      <p class="parts-note">Ориентировочные цены по предложениям продавцов</p>
+  {% endif %}
+  <section class="parts" aria-labelledby="parts-title">
+    <h2 id="parts-title">Запчасти для Жигулей</h2>
+    {% if parts %}
+      <p class="parts-note">Демонстрационные цены. Наличие и условия получения подтвердит менеджер.</p>
       <div class="parts-grid">
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 0%; --part-y: 0%"></div>
-          <div class="part-copy">
-            <h3>Трубчатые рычаги передней подвески</h3>
-            <p>Комплект из 4 рычагов для дрифта</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Трубчатые рычаги передней подвески' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 50%; --part-y: 0%"></div>
-          <div class="part-copy">
-            <h3>Укороченные рулевые сошки</h3>
-            <p>2 шт. · −30 или −50 мм</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Укороченные рулевые сошки' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 100%; --part-y: 0%"></div>
-          <div class="part-copy">
-            <h3>Удлинённые сгоны рулевых тяг</h3>
-            <p>Комплект из 2 шт.</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Удлинённые сгоны рулевых тяг' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 0%; --part-y: 50%"></div>
-          <div class="part-copy">
-            <h3>Вертикальный гидроручник</h3>
-            <p>Цилиндр 0,625″ или 0,7″</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Вертикальный гидроручник' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 50%; --part-y: 50%"></div>
-          <div class="part-copy">
-            <h3>Переходник спортивного руля</h3>
-            <p>Для ВАЗ 2101–2107</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Переходник спортивного руля' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 100%; --part-y: 50%"></div>
-          <div class="part-copy">
-            <h3>Спортивный руль с вылетом</h3>
-            <p>Ø 330–350 мм · замша или экокожа</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Спортивный руль с вылетом' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 0%; --part-y: 100%"></div>
-          <div class="part-copy">
-            <h3>Маятниковый рычаг на подшипниках</h3>
-            <p>Для ВАЗ 2101–2107</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Маятниковый рычаг на подшипниках' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 50%; --part-y: 100%"></div>
-          <div class="part-copy">
-            <h3>Регулируемая тяга Панара</h3>
-            <p>Для заднего моста ВАЗ 2101–2107</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Регулируемая тяга Панара' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo" aria-hidden="true" style="--part-x: 100%; --part-y: 100%"></div>
-          <div class="part-copy">
-            <h3>Колёсные проставки со шпильками</h3>
-            <p>4×98 · 20–30 мм · 2 шт.</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Колёсные проставки со шпильками' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo part-photo-cockpit" aria-hidden="true" style="--part-x: 0%; --part-y: 0%"></div>
-          <div class="part-copy">
-            <h3>Гоночный ковш</h3>
-            <p>Чёрное спортивное сиденье</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Гоночный ковш' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <div class="part-photo part-photo-cockpit" aria-hidden="true" style="--part-x: 100%; --part-y: 0%"></div>
-          <div class="part-copy">
-            <h3>Четырёхточечные ремни</h3>
-            <p>Красные · Комплект на одно сиденье</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Четырёхточечные ремни' %}
-            </div>
-          </div>
-        </article>
-        <article class="part-card">
-          <img class="part-photo part-photo-standalone" src="{% static 'media/steering-box-bracket.png' %}" alt="" loading="lazy">
-          <div class="part-copy">
-            <h3>Усилитель рулевого редуктора</h3>
-            <p>Кронштейн для ВАЗ 2101–2107</p>
-            <div class="part-actions">
-              {% include 'catalog/part_purchase.html' with part_title='Усилитель рулевого редуктора' %}
-            </div>
-          </div>
-        </article>
+        {% for item in parts %}
+          {% include 'catalog/part_purchase.html' with product=item.product photo=item.photo %}
+        {% endfor %}
       </div>
-    </section>
+    {% endif %}
+    <a class="action" href="{% url 'catalog:product_list' %}">В магазин</a>
+  </section>
 </main>
 {% endblock %}

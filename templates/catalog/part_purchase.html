@@ -1,6 +1,18 @@
-{% for product in accessory_products %}
-  {% if product.title == part_title %}
-    <p class="part-price">{{ product.price|floatformat:"-2g" }} ₽</p>
-    {% include 'components/cart_add.html' with item=product kind='product' button_class='part-cart' %}
+{% load static %}
+<article class="part-card">
+  {% if product.image %}
+    <img class="part-photo part-photo-standalone" src="{{ product.image.url }}" alt="" loading="lazy">
+  {% elif photo.asset %}
+    <img class="part-photo part-photo-standalone" src="{% static photo.asset %}" alt="" loading="lazy">
+  {% else %}
+    <div class="{{ photo.sprite }}" aria-hidden="true" style="--part-x: {{ photo.x }}%; --part-y: {{ photo.y }}%"></div>
   {% endif %}
-{% endfor %}
+  <div class="part-copy">
+    <h3><a href="{% url 'catalog:product_detail' product.pk %}">{{ product.title }}</a></h3>
+    <p>{{ product.description }}</p>
+    <div class="part-actions">
+      <p class="part-price">{{ product.price|floatformat:'-2g' }} ₽</p>
+      {% include 'components/cart_add.html' with item=product kind='product' button_class='part-cart' %}
+    </div>
+  </div>
+</article>

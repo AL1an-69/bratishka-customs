@@ -1,11 +1,38 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block title %}Заказ № {{ order.pk }} — Bratishka Customs{% endblock %}
-{% block content %}
-<main id="content" class="wrap mock-page mock-page-compact">
-<h1>Заказ № {{ order.pk }}</h1>
-<div class="mock-panel"><p>№ {{ order.pk }} · {{ order.get_status_display }}</p>
-            <ul>{% for item in items %}<li>{{ item.title }} · {{ item.quantity }} шт. × {{ item.unit_price }} ₽</li>{% endfor %}</ul>
-            <p>Итого: {{ order_total }} ₽</p></div>
-</main>
+{% extends 'garage/account_base.html' %}
+
+{% block title %}Заказ №{{ order.pk }} — Bratishka Customs{% endblock %}
+{% block account_title %}Заказ №{{ order.pk }}{% endblock %}
+
+{% block account_intro %}
+<p class="account-meta"><time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:'j E Y' }}</time></p>
+{% endblock %}
+
+{% block account_content %}
+<a class="account-link account-back" href="{% url 'garage:order_list' %}">← К заказам</a>
+<section class="account-panel">
+  <div class="account-section-heading">
+    <h2>Состав заказа</h2>
+    <span class="account-status" data-status="{{ order.status }}">{{ order.get_status_display }}</span>
+  </div>
+  <ul class="account-order-items">
+    {% for item in items %}
+      <li>
+        <div>
+          <strong>{{ item.title }}</strong>
+          <span>{{ item.quantity }} шт. × {{ item.unit_price|floatformat:'-2g' }} ₽</span>
+        </div>
+        <strong class="account-amount">{{ item.line_total|floatformat:'-2g' }} ₽</strong>
+      </li>
+    {% empty %}
+      <li class="account-meta">В заказе пока нет позиций.</li>
+    {% endfor %}
+  </ul>
+  <p class="account-total"><span>Итого</span><strong class="account-amount">{{ order_total|floatformat:'-2g' }} ₽</strong></p>
+  {% if order.comment %}
+    <div class="account-note">
+      <h3>Ваш комментарий</h3>
+      <p>{{ order.comment|linebreaksbr }}</p>
+    </div>
+  {% endif %}
+</section>
 {% endblock %}

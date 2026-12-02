@@ -116,8 +116,9 @@ const workMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const card of document.querySelectorAll('.work-media')) {
   const video = card.querySelector('video');
   const button = card.querySelector('button');
-  const caption = card.closest('figure').querySelector('figcaption');
-  const title = caption.querySelector('img')?.alt ?? caption.textContent.trim();
+  if (!video || !button) continue;
+  const playLabel = button.getAttribute('aria-label');
+  const title = card.closest('figure').querySelector('h3').textContent.trim();
   button.hidden = false;
 
   function stop() {
@@ -126,7 +127,7 @@ for (const card of document.querySelectorAll('.work-media')) {
     video.pause();
     if (video.readyState) video.currentTime = 0;
     card.classList.remove('is-playing');
-    button.setAttribute('aria-label', `Воспроизвести видео: ${title}`);
+    button.setAttribute('aria-label', playLabel);
   }
 
   function start() {

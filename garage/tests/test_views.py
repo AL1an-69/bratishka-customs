@@ -123,9 +123,44 @@ class CartViewTests(TestCase):
         })
 
         self.assertContains(response, "Некоторые позиции недоступны")
+        self.assertNotContains(response, 'name="checkout_token"')
         self.assertTrue(response.context["cart_has_unavailable"])
         self.assertFalse(Order.objects.exists())
         self.assertEqual(len(response.context["cart_items"]), 2)
+        self.assertEqual(response.context["cart_total"], Decimal("10000.00"))
+
+    def test_removed_product_can_be_cleared_without_showing_an_invalid_price(self):
+        self.cart_post("add")
+        self.cart_post("add", kind="car", object_id=self.car.pk)
+        Product.objects.filter(pk=self.product.pk).delete()
+
+        for name in ("cart", "checkout"):
+            with self.subTest(page=name):
+                response = self.client.get(reverse(f"garage:{name}"))
+                self.assertContains(response, "Позиция недоступна")
+                self.assertNotContains(response, "None ₽")
+                self.assertEqual(response.context["cart_total"], Decimal("10000.00"))
+                self.assertFalse(response.context["cart_can_checkout"])
+        self.assertNotContains(response, 'name="checkout_token"')
+
+        self.assertRedirects(self.cart_post("remove"), reverse("garage:cart"))
+        response = self.client.get(reverse("garage:checkout"))
+        self.assertContains(response, 'name="checkout_token"')
+
+    def test_empty_checkout_explains_why_the_form_is_unavailable(self):
+        url = reverse("garage:checkout")
+        response = self.client.get(url)
+        self.assertContains(response, "Корзина пуста")
+        self.assertNotContains(response, 'name="checkout_token"')
+        self.assertNotIn("checkout", self.client.session)
+
+        response = self.client.post(url, {
+            "customer_name": "Иван", "email": "ivan@example.com", "phone": "+79123456789",
+            "checkout_token": "expired",
+        })
+        self.assertContains(response, "Корзина пуста")
+        self.assertNotContains(response, 'name="checkout_token"')
+        self.assertFalse(Order.objects.exists())
 
     def test_price_change_rotates_rendered_token_and_ignores_posted_price(self):
         self.cart_post("add", quantity=2)

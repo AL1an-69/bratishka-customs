@@ -1,11 +1,27 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends 'garage/account_base.html' %}
+
 {% block title %}Мои заявки — Bratishka Customs{% endblock %}
-{% block content %}
-<main id="content" class="wrap mock-page mock-page-compact">
-<h1>Мои заявки</h1>
-<div class="mock-panel"><ul>{% for item in bookings %}
-                <li><a href="{% url 'garage:booking_detail' item.pk %}">№ {{ item.pk }} · {{ item.service }}</a> · {{ item.get_status_display }}</li>
-            {% empty %}<li>Заявок пока нет.</li>{% endfor %}</ul></div>
-</main>
+{% block account_title %}Мои заявки{% endblock %}
+
+{% block account_content %}
+<div class="account-list">
+  {% for booking in bookings %}
+    <article class="account-panel account-record">
+      <div>
+        <p class="account-meta">Заявка №{{ booking.pk }} · <time datetime="{{ booking.created_at|date:'c' }}">{{ booking.created_at|date:'j E Y' }}</time></p>
+        <h2><a href="{% url 'garage:booking_detail' booking.pk %}">{{ booking.service.title }}</a></h2>
+        <p>{{ booking.car_model }}</p>
+      </div>
+      <span class="account-status" data-status="{{ booking.status }}">{{ booking.get_status_display }}</span>
+    </article>
+  {% empty %}
+    <section class="account-panel account-empty">
+      <h2>Заявок пока нет</h2>
+      <p>Оставьте заявку, чтобы согласовать работы и следить за их ходом.</p>
+    </section>
+  {% endfor %}
+</div>
+<div class="account-actions account-section-actions">
+  <a class="account-button" href="{% url 'garage:booking_create' %}">Новая заявка</a>
+</div>
 {% endblock %}

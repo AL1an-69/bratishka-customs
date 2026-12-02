@@ -24,30 +24,30 @@
       <section class="wrap section" id="works">
         <h2 class="section-heading">Наши лучшие работы</h2>
         <div class="work-grid">
-          <figure>
-            <div class="work-media">
-              <img src="{% static 'media/car1.png' %}" alt="" loading="lazy" width="1254" height="1254">
-              <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/car1.mp4' %}"></video>
-              <button type="button" hidden aria-label="Воспроизвести видео: Red Hot Chili Жига"></button>
-            </div>
-            <figcaption><img class="work-title" src="{% static 'media/red-hot-chili-zhiga.png' %}" alt="Red Hot Chili Жига" width="2172" height="724" loading="lazy"></figcaption>
-          </figure>
-          <figure>
-            <div class="work-media">
-              <img src="{% static 'media/car3.png' %}" alt="" loading="lazy" width="1254" height="1254">
-              <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/car3.mp4' %}"></video>
-              <button type="button" hidden aria-label="Воспроизвести видео: Гламурная копейка"></button>
-            </div>
-            <figcaption><img class="work-title" src="{% static 'media/glamurnaya-kopeyka.png' %}" alt="Гламурная копейка" width="2172" height="724" loading="lazy"></figcaption>
-          </figure>
-          <figure>
-            <div class="work-media">
-              <img src="{% static 'media/car2.png' %}" alt="" loading="lazy" width="1254" height="1254">
-              <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static 'media/car2.mp4' %}"></video>
-              <button type="button" hidden aria-label="Воспроизвести видео: Гончая семёрка"></button>
-            </div>
-            <figcaption><img class="work-title" src="{% static 'media/gonchaya-semyorka.png' %}" alt="Гончая семёрка" width="2172" height="724" loading="lazy"></figcaption>
-          </figure>
+          {% for card in work_cards %}
+            <figure>
+              <div class="work-media">
+                {% if card.work.image %}
+                  <img src="{{ card.work.image.url }}" alt="{{ card.work.car_model }}" loading="lazy">
+                {% elif card.photo %}
+                  <img src="{% static card.photo %}" alt="{{ card.work.car_model }}" width="1254" height="1254" loading="lazy">
+                {% else %}
+                  <div class="catalog-no-photo">Фото пока нет</div>
+                {% endif %}
+                {% if card.video %}
+                  <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static card.video %}"></video>
+                  <button type="button" hidden aria-label="Воспроизвести видео: {{ card.work.title }}"></button>
+                {% endif %}
+              </div>
+              <figcaption class="work-caption">
+                <h3>{{ card.work.title }}</h3>
+                <p>{{ card.work.car_model }}</p>
+                <p>{{ card.work.description|linebreaksbr }}</p>
+              </figcaption>
+            </figure>
+          {% empty %}
+            <p>Примеры работ появятся здесь после публикации.</p>
+          {% endfor %}
         </div>
       </section>
       <section class="wrap finale" id="finale">

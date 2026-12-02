@@ -1,17 +1,63 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block title %}Заявка № {{ booking.pk }} — Bratishka Customs{% endblock %}
-{% block content %}
-<main id="content" class="wrap mock-page mock-page-compact">
-<h1>Заявка № {{ booking.pk }}</h1>
-<div class="mock-panel"><p>№ {{ booking.pk }} · {{ booking.service }} · {{ booking.car_model }} · {{ booking.get_status_display }} · {{ booking.created_at }}</p>
-            {% if booking.comment %}<p>{{ booking.comment }}</p>{% endif %}
-            <p>Цена: {% if booking.agreed_price is None %}Уточняется{% else %}{{ booking.agreed_price }} ₽{% endif %}</p>
-            <p>Срок: {{ booking.estimated_ready_date|default:'Уточняется' }}</p>
-            <ul>{% for update in updates %}
-                <li>{{ update.created_at }} · {{ update.get_status_display }} · {{ update.note }}
-                    {% if update.image %}<a href="{% url 'garage:update_photo' booking.pk update.pk %}">Открыть фото</a>{% endif %}
-                </li>
-            {% empty %}<li>Обновлений пока нет.</li>{% endfor %}</ul></div>
-</main>
+{% extends 'garage/account_base.html' %}
+
+{% block title %}Заявка №{{ booking.pk }} — Bratishka Customs{% endblock %}
+{% block account_title %}Заявка №{{ booking.pk }}{% endblock %}
+
+{% block account_intro %}
+<p class="account-meta">{{ booking.service.title }} · {{ booking.car_model }}</p>
+{% endblock %}
+
+{% block account_content %}
+<a class="account-link account-back" href="{% url 'garage:booking_list' %}">← К заявкам</a>
+<div class="account-detail">
+  <section class="account-panel">
+    <div class="account-section-heading">
+      <h2>Детали заявки</h2>
+      <span class="account-status" data-status="{{ booking.status }}">{{ booking.get_status_display }}</span>
+    </div>
+    <dl class="account-facts">
+      <div>
+        <dt>Дата заявки</dt>
+        <dd><time datetime="{{ booking.created_at|date:'c' }}">{{ booking.created_at|date:'j E Y' }}</time></dd>
+      </div>
+      <div>
+        <dt>Стоимость работ</dt>
+        <dd>{% if booking.agreed_price is None %}Уточняется{% else %}{{ booking.agreed_price|floatformat:'-2g' }} ₽{% endif %}</dd>
+      </div>
+      <div>
+        <dt>Плановая дата выдачи</dt>
+        <dd>{% if booking.estimated_ready_date %}<time datetime="{{ booking.estimated_ready_date|date:'Y-m-d' }}">{{ booking.estimated_ready_date|date:'j E Y' }}</time>{% else %}Уточняется{% endif %}</dd>
+      </div>
+    </dl>
+    {% if booking.comment %}
+      <div class="account-note">
+        <h3>Ваш комментарий</h3>
+        <p>{{ booking.comment|linebreaksbr }}</p>
+      </div>
+    {% endif %}
+  </section>
+  <section class="account-panel">
+    <h2>Ход работ</h2>
+    {% if updates %}
+      <ol class="account-timeline">
+        {% for update in updates %}
+          <li>
+            <time class="account-meta" datetime="{{ update.created_at|date:'c' }}">{{ update.created_at|date:'j E Y, H:i' }}</time>
+            <h3>{{ update.get_status_display }}</h3>
+            {% if update.note %}<p>{{ update.note|linebreaksbr }}</p>{% endif %}
+            {% if update.image %}
+              {% url 'garage:update_photo' booking.pk update.pk as photo_url %}
+              <a class="account-photo" href="{{ photo_url }}">
+                <img src="{{ photo_url }}" alt="Фото к обновлению от {{ update.created_at|date:'j E Y, H:i' }}" loading="lazy">
+                <span>Открыть фото</span>
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="account-meta">Обновления появятся, когда менеджер начнёт работу над заявкой.</p>
+    {% endif %}
+  </section>
+</div>
 {% endblock %}

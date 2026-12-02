@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Bratishka Customs{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block styles %}{% endblock %}
   <script defer src="{% static 'js/cart-actions.js' %}" data-cart-url="{% url 'garage:cart' %}"></script>
   {% block scripts %}{% endblock %}
 </head>

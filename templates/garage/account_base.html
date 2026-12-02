@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}<link rel="stylesheet" href="{% static 'css/account.css' %}">{% endblock %}
+{% block body_class %}inner-page account-page{% endblock %}
+
+{% block content %}
+<main id="content" class="wrap account">
+  {% with page=request.resolver_match.url_name %}
+    <header class="account-header{% if page == 'dashboard' %} account-header-home{% endif %}">
+      <h1>{% block account_title %}{% endblock %}</h1>
+      {% block account_intro %}{% endblock %}
+    </header>
+    <nav class="account-nav" aria-label="Личный кабинет">
+      <a href="{% url 'garage:dashboard' %}"{% if page == 'dashboard' %} aria-current="page"{% endif %}>Обзор</a>
+      <a href="{% url 'garage:booking_list' %}"{% if page == 'booking_list' %} aria-current="page"{% elif page == 'booking_detail' %} aria-current="location"{% endif %}>Мои заявки</a>
+      <a href="{% url 'garage:order_list' %}"{% if page == 'order_list' %} aria-current="page"{% elif page == 'order_detail' %} aria-current="location"{% endif %}>Мои заказы</a>
+    </nav>
+  {% endwith %}
+  {% block account_content %}{% endblock %}
+</main>
+{% endblock %}
