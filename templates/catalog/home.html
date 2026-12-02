@@ -36,13 +36,17 @@
                 {% endif %}
                 {% if card.video %}
                   <video muted loop playsinline preload="none" aria-hidden="true" data-source="{% static card.video %}"></video>
-                  <button type="button" hidden aria-label="Воспроизвести видео: {{ card.work.title }}"></button>
+                  <button type="button" hidden aria-label="Воспроизвести видео: {{ card.work.get_showcase_display }}"></button>
                 {% endif %}
               </div>
               <figcaption class="work-caption">
-                <h3>{{ card.work.title }}</h3>
-                <p>{{ card.work.car_model }}</p>
-                <p>{{ card.work.description|linebreaksbr }}</p>
+                {% if card.title_image %}
+                  <img class="work-title" src="{% static card.title_image %}" alt="{{ card.work.get_showcase_display }}" width="2172" height="724" loading="lazy">
+                {% else %}
+                  <h3>{{ card.work.title }}</h3>
+                  <p>{{ card.work.car_model }}</p>
+                  <p>{{ card.work.description|linebreaksbr }}</p>
+                {% endif %}
               </figcaption>
             </figure>
           {% empty %}

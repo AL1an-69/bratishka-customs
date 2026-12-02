@@ -118,7 +118,7 @@ for (const card of document.querySelectorAll('.work-media')) {
   const button = card.querySelector('button');
   if (!video || !button) continue;
   const playLabel = button.getAttribute('aria-label');
-  const title = card.closest('figure').querySelector('h3').textContent.trim();
+  const title = card.closest('figure').querySelector('.work-title').alt;
   button.hidden = false;
 
   function stop() {

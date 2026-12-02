@@ -10,9 +10,9 @@ from .photos import SHOWROOM_PHOTO_IDS, showroom_photo
 
 
 WORK_MEDIA = {
-    WorkExample.Showcase.RED_HOT: ("media/car1.png", "media/car1.mp4"),
-    WorkExample.Showcase.GLAM: ("media/car3.png", "media/car3.mp4"),
-    WorkExample.Showcase.SEVEN: ("media/car2.png", "media/car2.mp4"),
+    WorkExample.Showcase.RED_HOT: ("media/car1.png", "media/car1.mp4", "media/red-hot-chili-zhiga.png"),
+    WorkExample.Showcase.GLAM: ("media/car3.png", "media/car3.mp4", "media/glamurnaya-kopeyka.png"),
+    WorkExample.Showcase.SEVEN: ("media/car2.png", "media/car2.mp4", "media/gonchaya-semyorka.png"),
 }
 
 
@@ -21,8 +21,8 @@ def home(request):
     works = WorkExample.objects.filter(is_published=True)
     work_cards = []
     for work in works:
-        photo, video = WORK_MEDIA.get(work.showcase, ("", ""))
-        work_cards.append({"work": work, "photo": photo, "video": video})
+        photo, video, title_image = WORK_MEDIA.get(work.showcase, ("", "", ""))
+        work_cards.append({"work": work, "photo": photo, "video": video, "title_image": title_image})
     return render(request, "catalog/home.html", {
         "works": works,
         "work_cards": work_cards,
